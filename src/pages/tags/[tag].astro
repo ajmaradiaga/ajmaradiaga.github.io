@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stream from '../../components/Stream.astro';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return [...new Set(posts.flatMap((post) => post.tags))].map((tag) => ({
+    params: { tag },
+    props: { posts: posts.filter((post) => post.tags.includes(tag)) },
+  }));
+}
+const { tag } = Astro.params;
+---
+<Base title={`#${tag}`}>
+  <h1>#{tag}</h1>
+  <Stream posts={Astro.props.posts} />
+</Base>

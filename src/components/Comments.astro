@@ -1,0 +1,20 @@
+---
+// Comments live in GitHub issues, matched by page path.
+---
+<div id="comments"></div>
+<script is:inline>
+  {
+    const script = document.createElement('script');
+    script.src = 'https://utteranc.es/client.js';
+    script.crossOrigin = 'anonymous';
+    script.async = true;
+    const settings = {
+      repo: 'ajmaradiaga/ajmaradiaga.github.io',
+      'issue-term': 'pathname',
+      label: 'comments',
+      theme: `github-${document.documentElement.dataset.theme}`,
+    };
+    for (const [name, value] of Object.entries(settings)) script.setAttribute(name, value);
+    document.getElementById('comments').append(script);
+  }
+</script>

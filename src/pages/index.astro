@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Stream from '../components/Stream.astro';
+import { getPosts } from '../lib/posts';
+import { SITE } from '../lib/site';
+
+const posts = await getPosts();
+const recent = posts.slice(0, 40);
+---
+<Base>
+  <h1 class="visually-hidden">{SITE.name}</h1>
+  <p class="intro">{SITE.description}</p>
+  <Stream posts={recent} />
+  {posts.length > recent.length && <p><a href="/archive/">All posts</a></p>}
+</Base>

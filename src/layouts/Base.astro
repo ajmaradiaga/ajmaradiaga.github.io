@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/google-sans-code/wght.css';
+import '@fontsource-variable/google-sans-code/wght-italic.css';
+import '../styles/global.css';
+import { SITE, TYPES } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  article?: boolean;
+  noindex?: boolean;
+}
+const { title, description = SITE.description, article = false, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} – ${SITE.name}` : SITE.name}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <script is:inline>
+      // Dark unless the reader has chosen light before. Runs early to avoid a flash.
+      try {
+        if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/atom+xml" title={SITE.name} href="/feed.xml" />
+    <link rel="me" href="https://fedi.ajmaradiaga.com/@antonio" />
+    <meta property="og:title" content={title ?? SITE.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@ajmrdg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="/">{SITE.name}</a>
+      <nav aria-label="Main">
+        {Object.values(TYPES).map(({ path, plural }) => (
+          <a href={path} aria-current={current === path ? 'page' : undefined}>{plural}</a>
+        ))}
+        <button id="theme" type="button" aria-label="Switch between dark and light">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <a href="/feed.xml">RSS</a>
+      <a href="https://github.com/ajmaradiaga">GitHub</a>
+      <a href="https://www.linkedin.com/in/ajmaradiaga">LinkedIn</a>
+      <a href="https://fedi.ajmaradiaga.com/@antonio">Fediverse</a>
+      <a href="https://www.twitter.com/ajmrdg">Twitter</a>
+      <a href="mailto:me@ajmaradiaga.com">Email</a>
+    </footer>
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        try {
+          localStorage.theme = theme;
+        } catch {}
+        document
+          .querySelector<HTMLIFrameElement>('.utterances-frame')
+          ?.contentWindow?.postMessage({ type: 'set-theme', theme: `github-${theme}` }, 'https://utteranc.es');
+      });
+    </script>
+  </body>
+</html>

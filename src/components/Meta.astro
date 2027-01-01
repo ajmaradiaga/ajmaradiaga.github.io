@@ -1,0 +1,10 @@
+---
+import { isoDay, longDate, tagPath, type Post } from '../lib/posts';
+
+interface Props { post: Post; showDate?: boolean }
+const { post, showDate = false } = Astro.props;
+---
+<p class="meta">
+  <a href={post.path}>{showDate ? <time datetime={isoDay(post.date)}>{longDate(post.date)}</time> : 'Permalink'}</a>
+  {post.tags.map((tag) => <a href={tagPath(tag)}>#{tag}</a>)}
+</p>

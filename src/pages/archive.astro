@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, isoDay } from '../lib/posts';
+
+const posts = await getPosts();
+---
+<Base title="Archive">
+  <h1>Archive</h1>
+  <ul class="archive">
+    {posts.map((post) => (
+      <li><time datetime={isoDay(post.date)}>{isoDay(post.date)}</time> <a href={post.path}>{post.label}</a></li>
+    ))}
+  </ul>
+</Base>
