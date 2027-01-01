@@ -5,8 +5,10 @@ import Base from '../layouts/Base.astro';
 import Comments from '../components/Comments.astro';
 import Meta from '../components/Meta.astro';
 import Short from '../components/Short.astro';
+import { markdownPath } from '../lib/markdown';
 import { getPosts, truncate } from '../lib/posts';
 import { SITE } from '../lib/site';
+import { postData } from '../lib/structured-data';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,7 +17,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post.entry);
 ---
-<Base title={post.label} description={truncate(post.summary, 200) || SITE.description} article>
+<Base title={post.label} description={truncate(post.summary, 200) || SITE.description} article markdown={markdownPath(post)} structuredData={postData(post)}>
   {post.type === 'article' ? (
     <>
       <article class="full">

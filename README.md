@@ -38,3 +38,13 @@ tags: [ai]             # optional, any type
 - `draft: true` hides any post outside `npm run dev`.
 
 The bookmarklet at `/share/` starts a quote or link post from the page you're reading. Images go in `public/images/` and are referenced as `/images/name.png`.
+
+## For AI tools
+
+These are generated from the posts on every build, so there's nothing to update when you publish:
+
+- Structured data (JSON-LD) on the homepage and every post: `src/lib/structured-data.ts`
+- A Markdown version of every post, at the post's URL plus `index.md`
+- `/llms.txt`, an index of those Markdown versions
+
+Edit `src/lib/site.ts` if your job or profiles change. `public/robots.txt` is written by hand: it blocks crawlers that collect training data and allows the rest, including AI search. Check its list once or twice a year.
