@@ -41,7 +41,10 @@ const current = Astro.url.pathname;
   </head>
   <body>
     <header class="site-header">
-      <a class="site-name" href="/">{SITE.name}</a>
+      <a class="site-name" href="/">
+        {current !== '/' && <img src={SITE.photoSmall} alt="" width="40" height="40" />}
+        {SITE.name}
+      </a>
       <nav aria-label="Main">
         {Object.values(TYPES).map(({ path, plural }) => (
           <a href={path} aria-current={current === path ? 'page' : undefined}>{plural}</a>

@@ -1,7 +1,9 @@
 export const SITE = {
   name: 'Antonio Maradiaga',
-  description: "Collection of things I'm interested in / working on",
+  description: "Developer Advocate at SAP, specializing in enterprise integration and event-driven architectures. SAP Press Author. Currently focused on the intersection of AI and integration, exploring how agentic systems, LLMs and intelligent automation are shaping enterprises. Always learning, always exploring.",
   url: 'https://ajmaradiaga.com',
+  photo: '/images/antonio.jpg',
+  photoSmall: '/images/antonio-small.jpg',
 };
 
 export const TYPES = {

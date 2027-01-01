@@ -8,8 +8,13 @@ const posts = await getPosts();
 const recent = posts.slice(0, 40);
 ---
 <Base>
-  <h1 class="visually-hidden">{SITE.name}</h1>
-  <p class="intro">{SITE.description}</p>
+  <section class="intro">
+    <img src={SITE.photo} alt="Antonio Maradiaga speaking at an event" width="150" height="150" />
+    <div>
+      <h1>Hola 👋, I'm Antonio</h1>
+      <p>{SITE.description}</p>
+    </div>
+  </section>
   <Stream posts={recent} />
   {posts.length > recent.length && <p><a href="/archive/">All posts</a></p>}
 </Base>
