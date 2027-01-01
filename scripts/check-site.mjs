@@ -39,6 +39,31 @@ for (const file of files) {
   }
 }
 
+// Every post needs a Markdown version, valid structured data and a line in llms.txt.
+const llms = read('/llms.txt');
+let posts = 0;
+for (const file of files) {
+  if (!file.endsWith('.html')) continue;
+  const html = read(file);
+  const markdown = html.match(/<link rel="alternate" type="text\/markdown" href="([^"]+)"/)?.[1];
+  const data = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+  if (data) {
+    try {
+      JSON.parse(data);
+    } catch {
+      errors.push(`Invalid structured data in ${file}`);
+    }
+  }
+  if (!markdown) continue;
+  posts++;
+  if (!data) errors.push(`No structured data in ${file}`);
+  if (!llms.includes(`(https://ajmaradiaga.com${markdown})`)) errors.push(`Not in llms.txt: ${markdown}`);
+}
+if (!posts) errors.push('No posts have a Markdown version');
+for (const [, url] of llms.matchAll(/\]\(https:\/\/ajmaradiaga\.com([^)]*)\)/g)) {
+  if (!exists(decodeURI(url))) errors.push(`Broken link in llms.txt: ${url}`);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

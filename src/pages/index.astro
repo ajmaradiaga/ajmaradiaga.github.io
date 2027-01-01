@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import Stream from '../components/Stream.astro';
 import { getPosts } from '../lib/posts';
 import { SITE } from '../lib/site';
+import { siteData } from '../lib/structured-data';
 
 const posts = await getPosts();
 const recent = posts.slice(0, 40);
 ---
-<Base>
+<Base structuredData={siteData()}>
   <section class="intro">
     <img src={SITE.photo} alt="Antonio Maradiaga speaking at an event" width="150" height="150" />
     <div>

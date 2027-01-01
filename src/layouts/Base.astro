@@ -3,14 +3,19 @@ import '@fontsource-variable/google-sans-code/wght.css';
 import '@fontsource-variable/google-sans-code/wght-italic.css';
 import '../styles/global.css';
 import { SITE, TYPES } from '../lib/site';
+import { toScript } from '../lib/structured-data';
 
 interface Props {
   title?: string;
   description?: string;
   article?: boolean;
   noindex?: boolean;
+  /** Path of the Markdown version of this page. */
+  markdown?: string;
+  /** Schema.org data describing this page. */
+  structuredData?: object;
 }
-const { title, description = SITE.description, article = false, noindex = false } = Astro.props;
+const { title, description = SITE.description, article = false, noindex = false, markdown, structuredData } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const current = Astro.url.pathname;
 ---
@@ -30,6 +35,8 @@ const current = Astro.url.pathname;
     </script>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/atom+xml" title={SITE.name} href="/feed.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    {structuredData && <script is:inline type="application/ld+json" set:html={toScript(structuredData)} />}
     <link rel="me" href="https://fedi.ajmaradiaga.com/@antonio" />
     <meta property="og:title" content={title ?? SITE.name} />
     <meta property="og:description" content={description} />
