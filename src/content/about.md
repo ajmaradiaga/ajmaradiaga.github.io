@@ -4,7 +4,7 @@ title: About
 
 ![Antonio delivering a Demo in SAP TechEd 2026](/images/about-banner.jpeg)
 
-¡Hola! I'm Antonio Maradiaga, a Developer Advocate at SAP and the author of [Developing Event-Driven Integrations with SAP BTP](https://www.sap-press.com/developing-event-driven-integrations-with-sap-btp_6021/), published by SAP Press. There may or may not be another book in the works. 😉
+¡Hola 👋! I'm Antonio Maradiaga, a Developer Advocate at SAP and the author of [Developing Event-Driven Integrations with SAP BTP](https://www.sap-press.com/developing-event-driven-integrations-with-sap-btp_6021/), published by SAP Press. There may or may not be another book in the works. 😉
 
 I specialise in enterprise integration and event-driven architectures. Before becoming a Developer Advocate, I've worked as an integration consultant, an architect, a pre-sales engineer, even as a translator, and I've been lucky to work across different geographies along the way.
 
@@ -22,4 +22,4 @@ My presence on the web:
 
 ### Contact me
 
-Want to get in touch? The easiest way to get in touch will be via [LinkedIn](https://www.linkedin.com/in/ajmaradiaga).
+Want to get in touch? The easiest way might be via [LinkedIn](https://www.linkedin.com/in/ajmaradiaga).
