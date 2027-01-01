@@ -56,6 +56,7 @@ const current = Astro.url.pathname;
         {Object.values(TYPES).map(({ path, plural }) => (
           <a href={path} aria-current={current === path ? 'page' : undefined}>{plural}</a>
         ))}
+        <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>About</a>
         <button id="theme" type="button" aria-label="Switch between dark and light">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
