@@ -1,0 +1,98 @@
+/* Colours and details follow AstroPaper (MIT, github.com/satnaing/astro-paper). */
+:root {
+  color-scheme: dark;
+  --bg: #212737;
+  --text: #eaedf3;
+  --muted: #afb9ca;
+  --accent: #ff6b01;
+  --line: #ab4b08;
+  --code: #343f60bf;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fdfdfd;
+  --text: #282728;
+  --muted: #6b7280;
+  --accent: #006cac;
+  --line: #e0dcdc;
+  --code: #e6e6e6bf;
+}
+[data-theme='dark'] .astro-code { background: var(--shiki-dark-bg) !important; }
+[data-theme='dark'] .astro-code, [data-theme='dark'] .astro-code span { color: var(--shiki-dark) !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.65 'Google Sans Code Variable', ui-monospace, Menlo, monospace;
+  overflow-wrap: break-word;
+}
+a { color: inherit; text-decoration: underline dashed 1px; text-underline-offset: 4px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--bg); }
+h1, h2, h3, h4 { line-height: 1.35; margin: 2em 0 0.6em; text-wrap: balance; }
+h1 { margin-top: 0; font-size: 1.75rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.125rem; }
+h4 { font-size: 1rem; }
+img { max-width: 100%; height: auto; }
+hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--line); }
+li::marker { color: var(--accent); }
+ul, ol { padding-left: 1.5rem; }
+blockquote { margin: 1.25rem 0; padding-left: 1.1rem; border-left: 3px solid var(--accent); }
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+code { padding: 0.15em 0.35em; border-radius: 4px; background: var(--code); font: inherit; font-size: 0.9em; }
+pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 4px; line-height: 1.55; }
+pre code { padding: 0; background: none; }
+table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: 0.5rem 0.75rem; border: 1px solid var(--line); }
+.footnotes { color: var(--muted); font-size: 0.9rem; }
+.visually-hidden, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 2.25rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.site-name { display: flex; align-items: center; gap: 0.75rem; font-size: 1.4rem; font-weight: 600; text-decoration: none; }
+.site-name img { border-radius: 50%; }
+nav, .site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; }
+nav a { font-weight: 500; text-decoration: none; }
+nav a[aria-current] { text-decoration: underline wavy 2px; text-underline-offset: 8px; }
+#theme { display: flex; padding: 0.25rem; border: 0; background: none; color: inherit; cursor: pointer; }
+#theme:hover { color: var(--accent); }
+.site-footer { margin-top: 4rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.site-footer a { color: var(--muted); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+.intro { display: flex; align-items: center; gap: 1.75rem; margin-bottom: 2.25rem; padding-bottom: 2.25rem; border-bottom: 1px solid var(--line); }
+.intro img { flex: none; border: 3px solid var(--bg); border-radius: 50%; outline: 2px solid var(--accent); }
+.intro h1 { margin: 0 0 0.4rem; font-size: 2rem; }
+.intro p { margin: 0; }
+
+.day { margin-bottom: 2.75rem; }
+.day > h2 { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+.day article + article { margin-top: 2.25rem; }
+.day h3, .short h3 { margin: 0 0 0.35rem; font-weight: 500; }
+.day h3 > a, .short h3 > a { color: var(--accent); text-decoration: none; }
+.day h3 > a:hover, .short h3 > a:hover { text-decoration: underline dashed 1px; }
+.day p, .short p { margin: 0 0 0.6rem; }
+.short blockquote { margin: 0 0 0.75rem; font-style: italic; }
+.short small { font-size: 0.875rem; font-weight: 400; }
+.meta { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 0.875rem; }
+.meta a { color: var(--muted); text-decoration: none; }
+.meta a:hover { color: var(--accent); }
+.full h1 { margin-bottom: 0.4rem; color: var(--accent); }
+.full > .meta { margin: 0 0 2rem; }
+.archive { padding: 0; list-style: none; }
+.archive li { display: flex; gap: 1rem; margin-bottom: 0.5rem; }
+.archive time { flex: none; color: var(--muted); }
+
+@media (max-width: 30rem) {
+  nav { gap: 0.4rem 1rem; font-size: 0.9rem; }
+  #theme { padding: 0.25rem 0; }
+  .intro { flex-wrap: wrap; gap: 1.1rem; }
+  .intro > div { display: contents; }
+  .intro img { width: 104px; height: 104px; }
+  .intro h1 { flex: 1; margin: 0; font-size: 1.4rem; }
+}

@@ -1,0 +1,20 @@
+---
+// /articles/, /quotes/, /links/ and /notes/
+import Base from '../layouts/Base.astro';
+import Stream from '../components/Stream.astro';
+import { getPosts } from '../lib/posts';
+import { TYPES, type PostType } from '../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return (Object.keys(TYPES) as PostType[]).map((type) => ({
+    params: { section: TYPES[type].path.replaceAll('/', '') },
+    props: { title: TYPES[type].plural, posts: posts.filter((post) => post.type === type) },
+  }));
+}
+const { title, posts } = Astro.props;
+---
+<Base title={title}>
+  <h1>{title}</h1>
+  {posts.length ? <Stream posts={posts} /> : <p>Nothing here yet.</p>}
+</Base>

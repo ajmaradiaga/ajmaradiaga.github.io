@@ -1,0 +1,40 @@
+---
+// A quote, link or note, always shown in full.
+import { render, type CollectionEntry } from 'astro:content';
+import type { Post } from '../lib/posts';
+import Meta from './Meta.astro';
+
+interface Props { post: Post; showDate?: boolean }
+const { post, showDate } = Astro.props;
+const entry = post.entry as CollectionEntry<'shorts'>;
+const { data } = entry;
+const { Content } = await render(entry);
+---
+<article class={`short ${data.type}`}>
+  {data.type === 'quote' && (
+    <>
+      <blockquote cite={data.url}><Content /></blockquote>
+      <p class="attribution">
+        — {data.author}{data.source && ', '}
+        {data.url ? <a href={data.url}>{data.source ?? 'source'}</a> : data.source}
+      </p>
+      {data.comment && <p>{data.comment}</p>}
+    </>
+  )}
+  {data.type === 'link' && (
+    <>
+      <h3>
+        <a href={data.url}>{data.title}</a>
+        {data.via && <small>{' '}(via <a href={data.via.url}>{data.via.name}</a>)</small>}
+      </h3>
+      <Content />
+    </>
+  )}
+  {data.type === 'note' && (
+    <>
+      {data.title && <h3><a href={post.path}>{data.title}</a></h3>}
+      <Content />
+    </>
+  )}
+  <Meta {post} {showDate} />
+</article>

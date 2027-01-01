@@ -1,0 +1,18 @@
+---
+// Unlisted helper: a bookmarklet that opens GitHub's editor with a new post
+// filled in. Only people with write access to the repo can commit it.
+import Base from '../layouts/Base.astro';
+import code from '../lib/bookmarklet.js?raw';
+
+const href = 'javascript:' + encodeURIComponent(`(()=>{${code}})()`);
+---
+<Base title="Share" noindex>
+  <h1>Share</h1>
+  <p>Drag this to your bookmarks bar: <a href={href}>Post to blog</a></p>
+  <ul>
+    <li><strong>With text selected</strong>, it starts a quote.</li>
+    <li><strong>With nothing selected</strong>, it starts a link post.</li>
+  </ul>
+  <p>GitHub opens with the post filled in. Check it, add the author or your comment, and commit to publish.</p>
+  <p><a href="https://github.com/ajmaradiaga/ajmaradiaga.github.io/new/main?filename=src/content/shorts/YYYY-MM-DD-slug.md">Start a blank post</a></p>
+</Base>

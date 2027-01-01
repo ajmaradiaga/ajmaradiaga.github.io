@@ -1,0 +1,29 @@
+---
+// Mixed posts, newest first, grouped by day.
+import { isoDay, longDate, truncate, type Post } from '../lib/posts';
+import Meta from './Meta.astro';
+import Short from './Short.astro';
+
+interface Props { posts: Post[] }
+const days = new Map<string, Post[]>();
+for (const post of Astro.props.posts) {
+  const day = isoDay(post.date);
+  days.set(day, [...(days.get(day) ?? []), post]);
+}
+---
+{[...days].map(([day, posts]) => (
+  <section class="day">
+    <h2><time datetime={day}>{longDate(posts[0].date)}</time></h2>
+    {posts.map((post) =>
+      post.type === 'article' ? (
+        <article>
+          <h3><a href={post.path}>{post.label}</a></h3>
+          <p>{truncate(post.summary, 280)}</p>
+          {post.tags.length > 0 && <Meta {post} />}
+        </article>
+      ) : (
+        <Short {post} />
+      ),
+    )}
+  </section>
+))}
